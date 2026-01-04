@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Appointment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef4f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+
+        .home-btn {
+            margin-left: 20px;
+        }
+
+        .home-btn a {
+            text-decoration: none;
+            padding: 8px 16px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .image-box {
+            width: 35%;
+        }
+
+        .image-box img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .form-box {
+            width: 40%;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e90ff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="home-btn">
+    <!-- 🔴 ONLY CHANGE IS HERE -->
+    <a href="/home">Home</a>
+</div>
+
+<h1>Add Appointment</h1>
+
+<div class="container">
+
+    <div class="image-box">
+        <img src="/static/3.jpg">
+    </div>
+
+    <div class="form-box">
+        <form method="post" action="/add">
+            <input type="text" name="patient_name" placeholder="Patient Name" required>
+            <input type="text" name="doctor_name" placeholder="Doctor Name" required>
+            <input type="date" name="appointment_date" required>
+            <input type="time" name="appointment_time" required>
+
+            <button type="submit">Add Appointment</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

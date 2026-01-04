@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Appointments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+
+        .home-btn {
+            margin-left: 20px;
+            margin-top: 20px;
+        }
+
+        .home-btn a {
+            text-decoration: none;
+            padding: 8px 16px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .search-box {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .search-box input {
+            padding: 8px;
+            width: 250px;
+        }
+
+        .search-box button {
+            padding: 8px 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .image-box {
+            width: 30%;
+        }
+
+        .image-box img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .table-box {
+            width: 60%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .edit {
+            color: #27ae60;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .delete {
+            color: #e74c3c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="home-btn">
+    <!-- 🔴 ONLY CHANGE IS HERE -->
+    <a href="/home">Home</a>
+</div>
+
+<h1>Appointment Records</h1>
+
+<div class="search-box">
+    <form method="get" action="/view">
+        <input type="text" name="search" placeholder="Search by patient name">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<div class="container">
+
+    <div class="image-box">
+        <img src="/static/2.jpg">
+    </div>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>No.</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+
+            {% for a in data %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ a['patient_name'] }}</td>
+                <td>{{ a['doctor_name'] }}</td>
+                <td>{{ a['appointment_date'] }}</td>
+                <td>{{ a['appointment_time'] }}</td>
+                <td>
+                    <a href="/edit/{{ a['id'] }}" class="edit">Edit</a>
+                </td>
+                <td>
+                    <a href="/delete/{{ a['id'] }}" class="delete">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

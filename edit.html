@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Appointment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef4f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+
+        .home-btn {
+            margin-left: 20px;
+        }
+
+        .home-btn a {
+            text-decoration: none;
+            padding: 8px 16px;
+            background-color: #34495e;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .image-box {
+            width: 35%;
+        }
+
+        .image-box img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .form-box {
+            width: 40%;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="home-btn">
+    <a href="/">Home</a>
+</div>
+
+<h1>Edit Appointment</h1>
+
+<div class="container">
+
+    <div class="image-box">
+        <img src="/static/3.jpg">
+    </div>
+
+    <div class="form-box">
+        <!-- 🔴 IMPORTANT FIXES ARE HERE -->
+        <form method="post" action="/edit/{{ appointment['id'] }}">
+
+            <input type="text"
+                   name="patient_name"
+                   value="{{ appointment['patient_name'] }}"
+                   required>
+
+            <input type="text"
+                   name="doctor_name"
+                   value="{{ appointment['doctor_name'] }}"
+                   required>
+
+            <input type="date"
+                   name="appointment_date"
+                   value="{{ appointment['appointment_date'] }}"
+                   required>
+
+            <input type="time"
+                   name="appointment_time"
+                   value="{{ appointment['appointment_time'] }}"
+                   required>
+
+            <button type="submit">Update Appointment</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

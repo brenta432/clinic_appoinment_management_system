@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clinic Appointment Management System</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Background image */
+        .hero {
+            height: 100vh;
+            background-image: url('/static/clinic.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Dark overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .overlay h1 {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .overlay p {
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            border-radius: 8px;
+            color: white;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .add {
+            background-color: #2ecc71;
+        }
+
+        .add:hover {
+            background-color: #27ae60;
+        }
+
+        .view {
+            background-color: #3498db;
+        }
+
+        .view:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="overlay">
+        <h1>Clinic Appointment Management System</h1>
+        <p>Admin Panel</p>
+
+        <div class="buttons">
+            <a href="/add" class="add">Add Appointment</a>
+            <a href="/view" class="view">View Appointments</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
